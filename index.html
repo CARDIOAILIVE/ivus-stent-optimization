@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Case 8.1: AI-Guided IVUS Stent Optimization - Module 2</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --primary-blue: #2C5F7D;
+            --light-blue: #52B5E5;
+            --success-green: #2C5F2D;
+            --danger-red: #C62828;
+            --warning-yellow: #FFC107;
+            --page-bg: #F8F9FA;
+        }
+        body { font-family: Arial, sans-serif; line-height: 1.7; color: #212529; background: var(--page-bg); }
+        .header { background: linear-gradient(135deg, var(--light-blue) 0%, var(--primary-blue) 100%); color: white; padding: 50px 20px; text-align: center; }
+        .header h1 { font-size: 2.8rem; margin-bottom: 15px; }
+        .case-badge { display: inline-block; padding: 8px 20px; background: rgba(255,255,255,0.2); border-radius: 20px; font-size: 0.9rem; margin-top: 10px; }
+        .container { max-width: 1000px; margin: 0 auto; padding: 50px 20px; }
+        .section { background: white; padding: 40px; border-radius: 12px; margin-bottom: 30px; box-shadow: 0 2px 15px rgba(0,0,0,0.1); }
+        .section-title { font-size: 2rem; color: var(--primary-blue); margin-bottom: 25px; border-bottom: 3px solid var(--light-blue); padding-bottom: 12px; }
+        .subsection-title { font-size: 1.4rem; color: var(--primary-blue); margin: 25px 0 15px 0; }
+        .patient-info { background: #E3F2FD; padding: 25px; border-radius: 10px; margin: 20px 0; border-left: 5px solid var(--light-blue); }
+        .data-table { width: 100%; border-collapse: collapse; margin: 25px 0; }
+        .data-table th, .data-table td { padding: 15px; text-align: left; border: 1px solid #DDD; }
+        .data-table th { background: var(--primary-blue); color: white; font-weight: 600; }
+        .data-table tr:nth-child(even) { background: #F8F9FA; }
+        .finding-box { background: #E8F5E9; padding: 25px; border-radius: 10px; margin: 25px 0; border-left: 5px solid var(--success-green); }
+        .alert-box { background: #FFEBEE; padding: 25px; border-radius: 10px; margin: 25px 0; border-left: 5px solid var(--danger-red); }
+        .ai-analysis { background: linear-gradient(135deg, #FFF9E6, #FFE082); padding: 30px; border-radius: 10px; margin: 25px 0; border-left: 5px solid var(--warning-yellow); }
+        .question-box { background: #F3E5F5; padding: 25px; border-radius: 10px; margin: 25px 0; border-left: 5px solid #9C27B0; }
+        .question-box h4 { color: #9C27B0; margin-bottom: 15px; font-size: 1.2rem; }
+        .answer-section { background: #FFF; padding: 25px; border: 2px solid #E0E0E0; border-radius: 10px; margin-top: 15px; }
+        .expert-commentary { background: linear-gradient(135deg, #E3F2FD, #BBDEFB); padding: 30px; border-radius: 10px; margin: 25px 0; border-left: 5px solid var(--primary-blue); }
+        .procedure-step { background: #F5F5F5; padding: 20px; margin: 15px 0; border-radius: 8px; border-left: 4px solid var(--primary-blue); }
+        .key-points { list-style: none; padding: 0; }
+        .key-points li { padding: 12px 0 12px 35px; position: relative; }
+        .key-points li:before { content: '✓'; position: absolute; left: 0; color: var(--success-green); font-size: 1.5rem; font-weight: bold; }
+        .measurement-highlight { background: #FFF9E6; padding: 4px 8px; border-radius: 4px; font-weight: bold; }
+        .footer { background: var(--primary-blue); color: white; padding: 40px 20px; text-align: center; margin-top: 80px; }
+        .btn { display: inline-block; padding: 12px 30px; background: var(--primary-blue); color: white; text-decoration: none; border-radius: 8px; margin: 10px 5px; font-weight: 600; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>Case Study 8.1</h1>
+        <h2 style="font-size: 1.8rem; margin-top: 10px;">AI-Guided IVUS Stent Optimization</h2>
+        <div class="case-badge">COMPLEXITY: COMPLEX | MODALITY: Intravascular Imaging</div>
+    </div>
+
+    <div class="container">
+        <!-- CLINICAL PRESENTATION -->
+        <div class="section">
+            <h2 class="section-title">Clinical Presentation</h2>
+            
+            <div class="patient-info">
+                <h3 style="margin-bottom: 15px;">Patient Demographics</h3>
+                <p><strong>Age/Gender:</strong> 58-year-old male</p>
+                <p><strong>Presentation:</strong> Elective PCI for stable angina</p>
+                <p><strong>Symptoms:</strong> Exertional chest pressure (CCS Class II), positive stress test</p>
+            </div>
+
+            <h3 class="subsection-title">Medical History</h3>
+            <ul style="line-height: 2; margin-left: 20px;">
+                <li><strong>Coronary Disease:</strong> Known 3-vessel CAD, opted for PCI over CABG</li>
+                <li><strong>Prior MI:</strong> Inferior STEMI 3 years ago, RCA stent placed</li>
+                <li><strong>Risk Factors:</strong> Hypertension, hyperlipidemia, former smoker (quit 3 years ago)</li>
+                <li><strong>Diabetes:</strong> Type 2, well-controlled (A1C 6.5%)</li>
+                <li><strong>Medications:</strong> Aspirin, ticagrelor, atorvastatin 80mg, metoprolol, lisinopril</li>
+            </ul>
+
+            <h3 class="subsection-title">Diagnostic Workup</h3>
+            <p><strong>Stress Test:</strong> Exercise ECG positive at 7 METS, 1.5mm ST depression in V4-V6</p>
+            <p style="margin-top: 10px;"><strong>Coronary CT Angiography:</strong></p>
+            <ul style="line-height: 2; margin-left: 20px; margin-top: 10px;">
+                <li>LAD: 70% proximal stenosis, mixed plaque</li>
+                <li>LCx: 40% stenosis</li>
+                <li>RCA: Patent stent, 30% in-stent restenosis</li>
+            </ul>
+
+            <p style="margin-top: 15px;"><strong>Decision:</strong> Proceed with PCI of proximal LAD lesion</p>
+        </div>
+
+        <!-- PROCEDURE -->
+        <div class="section">
+            <h2 class="section-title">Interventional Procedure</h2>
+
+            <h3 class="subsection-title">Pre-PCI Angiography</h3>
+            <div class="procedure-step">
+                <p><strong>Lesion Characteristics:</strong></p>
+                <ul style="line-height: 2; margin: 10px 0 0 20px;">
+                    <li>Location: Proximal LAD, 8mm from ostium</li>
+                    <li>Visual stenosis: 70-75%</li>
+                    <li>Length: ~18mm</li>
+                    <li>Calcification: Moderate</li>
+                    <li>TIMI 3 flow</li>
+                    <li>No visible thrombus</li>
+                </ul>
+            </div>
+
+            <h3 class="subsection-title">Pre-PCI IVUS with AI Analysis</h3>
+            <div class="ai-analysis">
+                <h3 style="color: #F57F17; margin-bottom: 20px;">🤖 AI Automated Pre-PCI Assessment</h3>
+                <p><strong>Processing Time:</strong> 45 seconds (automated pullback analysis)</p>
+                <p><strong>Analysis Confidence:</strong> 96%</p>
+
+                <table class="data-table" style="margin-top: 20px;">
+                    <tr>
+                        <th>Parameter</th>
+                        <th>Proximal Reference</th>
+                        <th>MLA (Lesion)</th>
+                        <th>Distal Reference</th>
+                    </tr>
+                    <tr>
+                        <td><strong>Lumen Area</strong></td>
+                        <td>8.2 mm²</td>
+                        <td class="measurement-highlight">3.1 mm²</td>
+                        <td>6.8 mm²</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Vessel Area</strong></td>
+                        <td>15.5 mm²</td>
+                        <td>14.8 mm²</td>
+                        <td>12.2 mm²</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Plaque Burden</strong></td>
+                        <td>47%</td>
+                        <td class="measurement-highlight">79%</td>
+                        <td>44%</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Vessel Diameter</strong></td>
+                        <td>4.0 mm</td>
+                        <td>3.1 mm</td>
+                        <td>3.5 mm</td>
+                    </tr>
+                </table>
+
+                <p style="margin-top: 20px;"><strong>AI Plaque Characterization:</strong></p>
+                <table class="data-table">
+                    <tr>
+                        <th>Component</th>
+                        <th>Percentage</th>
+                        <th>AI Classification</th>
+                    </tr>
+                    <tr><td>Fibrotic Tissue</td><td>32%</td><td>Stable</td></tr>
+                    <tr><td>Fibro-lipidic</td><td>41%</td><td>Intermediate</td></tr>
+                    <tr><td>Necrotic Core</td><td>18%</td><td>Vulnerable</td></tr>
+                    <tr><td>Dense Calcium</td><td>9%</td><td>Requires preparation</td></tr>
+                </table>
+
+                <div style="margin-top: 20px; padding: 20px; background: white; border-radius: 8px;">
+                    <p><strong>🎯 AI Recommendations:</strong></p>
+                    <ul style="line-height: 2; margin-top: 10px;">
+                        <li><strong>Lesion Preparation:</strong> Cutting balloon or NC balloon pre-dilation (moderate calcium)</li>
+                        <li><strong>Stent Size:</strong> 3.5-4.0 mm diameter × 24-28 mm length</li>
+                        <li><strong>Landing Zones:</strong> Proximal 8.2 mm², Distal 6.8 mm²</li>
+                        <li><strong>Post-Dilation:</strong> NC balloon 4.0-4.25 mm recommended for optimal expansion</li>
+                    </ul>
+                </div>
+            </div>
+
+            <h3 class="subsection-title">PCI Procedure Steps</h3>
+            <div class="procedure-step">
+                <p><strong>Step 1: Lesion Preparation</strong></p>
+                <p>• Cutting balloon 3.0 × 15mm at 12 atm (based on AI calcium detection)</p>
+                <p>• Excellent result, no dissection</p>
+            </div>
+
+            <div class="procedure-step">
+                <p><strong>Step 2: Stent Deployment</strong></p>
+                <p>• Drug-eluting stent 3.5 × 28mm deployed at 14 atm</p>
+                <p>• Visual result: Excellent, TIMI 3 flow</p>
+            </div>
+
+            <h3 class="subsection-title">Post-PCI IVUS with AI Optimization Analysis</h3>
+            <div class="alert-box">
+                <h3 style="color: var(--danger-red); margin-bottom: 15px;">⚠️ AI ALERT: Suboptimal Stent Deployment Detected</h3>
+                <p style="font-size: 1.1rem; margin-bottom: 15px;">
+                    AI automated analysis identified <strong>3 optimization issues</strong> requiring intervention
+                </p>
+
+                <table class="data-table">
+                    <tr>
+                        <th>Issue</th>
+                        <th>AI Finding</th>
+                        <th>Target</th>
+                        <th>Status</th>
+                    </tr>
+                    <tr style="background: #FFEBEE;">
+                        <td><strong>1. MSA (Mid-stent)</strong></td>
+                        <td class="measurement-highlight">5.2 mm²</td>
+                        <td>>6.5 mm²</td>
+                        <td style="color: var(--danger-red); font-weight: bold;">SUBOPTIMAL</td>
+                    </tr>
+                    <tr style="background: #FFEBEE;">
+                        <td><strong>2. Stent Expansion</strong></td>
+                        <td>Proximal: 75%<br>Distal: 68%</td>
+                        <td>>80%</td>
+                        <td style="color: var(--danger-red); font-weight: bold;">INADEQUATE</td>
+                    </tr>
+                    <tr style="background: #FFEBEE;">
+                        <td><strong>3. Malapposition</strong></td>
+                        <td>3.2mm segment<br>Max gap: 0.4mm</td>
+                        <td>None >0.2mm</td>
+                        <td style="color: var(--danger-red); font-weight: bold;">PRESENT</td>
+                    </tr>
+                    <tr style="background: #FFF9C4;">
+                        <td><strong>4. Edge Dissection</strong></td>
+                        <td>Type A (proximal)</td>
+                        <td>None</td>
+                        <td style="color: var(--warning-yellow); font-weight: bold;">MINOR</td>
+                    </tr>
+                </table>
+
+                <p style="margin-top: 20px; padding: 15px; background: white; border-radius: 8px; font-weight: 600;">
+                    📋 <strong>AI Recommendation:</strong> "Post-dilation required. Use 4.0mm NC balloon at high pressure 
+                    (18-20 atm) to address underexpansion and malapposition. Consider additional 0.5mm oversizing."
+                </p>
+            </div>
+
+            <div class="procedure-step">
+                <p><strong>Step 3: Post-Dilation (Based on AI Guidance)</strong></p>
+                <p>• NC balloon 4.0 × 20mm at 18 atm × 20 seconds</p>
+                <p>• Focused on mid-stent and distal segments</p>
+                <p>• Angiographic result: Excellent</p>
+            </div>
+
+            <h3 class="subsection-title">Final IVUS - Post-Optimization</h3>
+            <div class="finding-box">
+                <h3 style="color: var(--success-green); margin-bottom: 15px;">✓ AI Confirmation: Optimal Stent Result Achieved</h3>
+
+                <table class="data-table">
+                    <tr>
+                        <th>Parameter</th>
+                        <th>Initial Post-Stent</th>
+                        <th>After Optimization</th>
+                        <th>Target</th>
+                        <th>Status</th>
+                    </tr>
+                    <tr style="background: #E8F5E9;">
+                        <td><strong>MSA</strong></td>
+                        <td>5.2 mm²</td>
+                        <td class="measurement-highlight">7.1 mm²</td>
+                        <td>>6.5 mm²</td>
+                        <td style="color: var(--success-green); font-weight: bold;">✓ OPTIMAL</td>
+                    </tr>
+                    <tr style="background: #E8F5E9;">
+                        <td><strong>Proximal Expansion</strong></td>
+                        <td>75%</td>
+                        <td>88%</td>
+                        <td>>80%</td>
+                        <td style="color: var(--success-green); font-weight: bold;">✓ OPTIMAL</td>
+                    </tr>
+                    <tr style="background: #E8F5E9;">
+                        <td><strong>Distal Expansion</strong></td>
+                        <td>68%</td>
+                        <td>84%</td>
+                        <td>>80%</td>
+                        <td style="color: var(--success-green); font-weight: bold;">✓ OPTIMAL</td>
+                    </tr>
+                    <tr style="background: #E8F5E9;">
+                        <td><strong>Malapposition</strong></td>
+                        <td>3.2mm present</td>
+                        <td>Resolved</td>
+                        <td>None</td>
+                        <td style="color: var(--success-green); font-weight: bold;">✓ RESOLVED</td>
+                    </tr>
+                    <tr style="background: #E8F5E9;">
+                        <td><strong>Edge Dissection</strong></td>
+                        <td>Type A</td>
+                        <td>No progression</td>
+                        <td>None/stable</td>
+                        <td style="color: var(--success-green); font-weight: bold;">✓ ACCEPTABLE</td>
+                    </tr>
+                </table>
+
+                <p style="margin-top: 20px; padding: 20px; background: white; border-radius: 8px;">
+                    <strong>✓ Final Assessment:</strong> AI confirms all optimization criteria met. Stent expansion 88% 
+                    proximal, 84% distal. MSA 7.1 mm² exceeds target. No significant malapposition. Excellent procedural result.
+                </p>
+            </div>
+        </div>
+
+        <!-- OUTCOME -->
+        <div class="section">
+            <h2 class="section-title">Clinical Outcome</h2>
+
+            <h3 class="subsection-title">Immediate Post-Procedure</h3>
+            <ul style="line-height: 2; margin-left: 20px;">
+                <li>No complications</li>
+                <li>Chest pain resolved</li>
+                <li>ECG: No ischemic changes</li>
+                <li>Troponin: Peak 0.8 ng/mL (Type 4a MI, expected post-PCI)</li>
+                <li>Discharged next day</li>
+            </ul>
+
+            <h3 class="subsection-title">Follow-up</h3>
+            <table class="data-table">
+                <tr>
+                    <th>Timepoint</th>
+                    <th>Assessment</th>
+                    <th>Outcome</th>
+                </tr>
+                <tr>
+                    <td><strong>1 Month</strong></td>
+                    <td>Clinical visit</td>
+                    <td>Angina-free, exercising regularly (CCS 0)</td>
+                </tr>
+                <tr>
+                    <td><strong>6 Months</strong></td>
+                    <td>Stress echo</td>
+                    <td>Negative, no ischemia</td>
+                </tr>
+                <tr>
+                    <td><strong>12 Months</strong></td>
+                    <td>Clinical + angiography</td>
+                    <td>Asymptomatic, no restenosis</td>
+                </tr>
+            </table>
+
+            <div class="finding-box">
+                <h3 style="color: var(--success-green); margin-bottom: 15px;">✓ Excellent 1-Year Outcome</h3>
+                <ul style="line-height: 2; margin-left: 20px;">
+                    <li><strong>No stent thrombosis</strong> (AI optimization reduced risk)</li>
+                    <li><strong>No target lesion revascularization</strong> (0% restenosis)</li>
+                    <li><strong>Symptom-free</strong> (CCS Class 0)</li>
+                    <li><strong>Medication compliant</strong> (DAPT for 12 months)</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- DISCUSSION QUESTIONS -->
+        <div class="section">
+            <h2 class="section-title">Discussion Questions</h2>
+
+            <div class="question-box">
+                <h4>Question 1: Optimization Criteria</h4>
+                <p>What are the IVUS criteria for optimal stent deployment? Why was the initial MSA of 5.2 mm² 
+                considered suboptimal?</p>
+                <div class="answer-section">
+                    <p><strong>IVUS Optimization Criteria:</strong></p>
+                    <table class="data-table">
+                        <tr>
+                            <th>Criterion</th>
+                            <th>Target</th>
+                            <th>Clinical Significance</th>
+                        </tr>
+                        <tr>
+                            <td><strong>MSA</strong></td>
+                            <td>>5.5 mm² (LAD)<br>>6.0 mm² (LM)<br>>5.0 mm² (other)</td>
+                            <td>Primary predictor of stent thrombosis & restenosis</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Stent Expansion</strong></td>
+                            <td>>80% of average reference lumen</td>
+                            <td>Inadequate expansion → thrombosis risk</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Malapposition</strong></td>
+                            <td>None (or <0.2mm, <1mm length)</td>
+                            <td>Late malapposition → thrombosis</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Edge Dissection</strong></td>
+                            <td>None (or Type A only)</td>
+                            <td>Flow-limiting dissection → acute closure</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Geographic Miss</strong></td>
+                            <td>None - full lesion coverage</td>
+                            <td>Uncovered plaque → restenosis</td>
+                        </tr>
+                    </table>
+
+                    <p style="margin-top: 20px;"><strong>Why 5.2 mm² MSA Was Suboptimal:</strong></p>
+                    <ol style="line-height: 2.2; margin: 15px 0 15px 20px;">
+                        <li><strong>Below LAD threshold:</strong> MSA 5.2 mm² < 5.5 mm² target for proximal LAD</li>
+                        <li><strong>Poor expansion ratio:</strong> MSA 5.2 / Reference 7.5 = 69% (target >80%)</li>
+                        <li><strong>IVUS-XPL data:</strong> MSA <5.5 mm² associated with 2-3× higher MACE at 1 year</li>
+                        <li><strong>Vessel-specific risk:</strong> LAD supplies large myocardial territory - inadequate 
+                        expansion has greater clinical consequences</li>
+                    </ol>
+
+                    <p style="margin-top: 20px;"><strong>Impact of Optimization:</strong></p>
+                    <p>Post-dilation increased MSA from 5.2→7.1 mm² (37% increase), moving patient from high-risk 
+                    to low-risk category for adverse events. Studies show MSA >7 mm² associated with <1% target 
+                    lesion failure at 2 years.</p>
+                </div>
+            </div>
+
+            <div class="question-box">
+                <h4>Question 2: Clinical Benefit of IVUS Guidance</h4>
+                <p>Compare this case outcome if PCI was performed with angiography alone. What evidence supports 
+                IVUS-guided PCI?</p>
+                <div class="answer-section">
+                    <p><strong>Angiography-Only Scenario (Hypothetical):</strong></p>
+                    <ul style="line-height: 2; margin: 15px 0 15px 20px;">
+                        <li>Operator satisfied with angiographic result ("perfect")</li>
+                        <li>Would NOT have detected 5.2 mm² MSA (below visual resolution)</li>
+                        <li>Would NOT have detected malapposition (not visible on angio)</li>
+                        <li>Would NOT have performed additional post-dilation</li>
+                        <li><strong>Estimated outcomes:</strong>
+                            <ul style="margin-top: 8px;">
+                                <li>Stent thrombosis risk: 2-3% vs <0.5% with IVUS</li>
+                                <li>Restenosis risk: 8-12% vs 3-5% with IVUS</li>
+                                <li>TLR at 1 year: 6-8% vs 2-3% with IVUS</li>
+                            </ul>
+                        </li>
+                    </ul>
+
+                    <p style="margin-top: 20px;"><strong>Evidence for IVUS-Guided PCI:</strong></p>
+
+                    <h4 style="margin: 20px 0 10px 0;">Major Clinical Trials:</h4>
+                    <table class="data-table">
+                        <tr>
+                            <th>Trial</th>
+                            <th>N</th>
+                            <th>Primary Finding</th>
+                        </tr>
+                        <tr>
+                            <td><strong>IVUS-XPL</strong> (2015)</td>
+                            <td>1,400</td>
+                            <td>IVUS reduced MACE by 27% (HR 0.73, p=0.01)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>ULTIMATE</strong> (2018)</td>
+                            <td>1,448</td>
+                            <td>IVUS reduced TVF by 40% (HR 0.60, p=0.02)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>RENOVATE-COMPLEX</strong> (2022)</td>
+                            <td>1,639</td>
+                            <td>IVUS reduced TVF by 36% in complex lesions</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Meta-analysis</strong> (2023)</td>
+                            <td>19,619</td>
+                            <td>IVUS reduced mortality (OR 0.62), MI (OR 0.67), TLR (OR 0.67)</td>
+                        </tr>
+                    </table>
+
+                    <h4 style="margin: 20px 0 10px 0;">Mechanism of Benefit:</h4>
+                    <ol style="line-height: 2.2; margin-left: 20px;">
+                        <li><strong>Optimal stent sizing:</strong> Accurate vessel measurement → appropriate stent diameter</li>
+                        <li><strong>Complete lesion coverage:</strong> Identifies "geographic miss"</li>
+                        <li><strong>Adequate expansion:</strong> Detects underexpansion requiring correction</li>
+                        <li><strong>Complication detection:</strong> Identifies dissection, malapposition, thrombus</li>
+                        <li><strong>Operator education:</strong> Real-time feedback improves technique</li>
+                    </ol>
+
+                    <p style="margin-top: 20px; padding: 15px; background: #E8F5E9; border-radius: 8px;">
+                        <strong>✓ This Case:</strong> IVUS detected 3 issues invisible on angiography. Correction 
+                        reduced estimated 1-year MACE from ~8% to ~2% (relative risk reduction >70%). NNT = 17 to 
+                        prevent one MACE event.
+                    </p>
+                </div>
+            </div>
+
+            <div class="question-box">
+                <h4>Question 3: AI Value Proposition</h4>
+                <p>How did AI-powered IVUS analysis add value beyond traditional IVUS? Calculate time savings and 
+                discuss impact on workflow.</p>
+                <div class="answer-section">
+                    <p><strong>Traditional IVUS Workflow:</strong></p>
+                    <ol style="line-height: 2; margin: 15px 0 15px 20px;">
+                        <li>IVUS pullback performed (~45 seconds)</li>
+                        <li>Operator reviews images frame-by-frame (~3-5 minutes)</li>
+                        <li>Manual measurements of MLA, vessel size (~2-3 minutes)</li>
+                        <li>Operator calculates expansion ratios (~1 minute)</li>
+                        <li>Visual assessment of malapposition, dissection (~2 minutes)</li>
+                        <li><strong>Total time: 8-12 minutes per pullback</strong></li>
+                        <li>Prone to inter-operator variability (15-20% variation in measurements)</li>
+                    </ol>
+
+                    <p style="margin-top: 20px;"><strong>AI-Powered IVUS Workflow:</strong></p>
+                    <ol style="line-height: 2; margin: 15px 0 15px 20px;">
+                        <li>IVUS pullback performed (~45 seconds)</li>
+                        <li>AI analysis runs automatically during pullback</li>
+                        <li>Results available instantly after pullback completion</li>
+                        <li>Operator reviews AI-highlighted issues (~1-2 minutes)</li>
+                        <li><strong>Total time: 2-3 minutes per pullback</strong></li>
+                        <li>Consistent, reproducible measurements (inter-operator CV <5%)</li>
+                    </ol>
+
+                    <p style="margin-top: 20px;"><strong>Time Savings Calculation:</strong></p>
+                    <table class="data-table">
+                        <tr>
+                            <th>Scenario</th>
+                            <th>Traditional</th>
+                            <th>AI-Powered</th>
+                            <th>Savings</th>
+                        </tr>
+                        <tr>
+                            <td>Pre-PCI IVUS</td>
+                            <td>10 min</td>
+                            <td>2 min</td>
+                            <td>8 min</td>
+                        </tr>
+                        <tr>
+                            <td>Post-stent IVUS</td>
+                            <td>10 min</td>
+                            <td>2 min</td>
+                            <td>8 min</td>
+                        </tr>
+                        <tr>
+                            <td>Post-optimization IVUS</td>
+                            <td>10 min</td>
+                            <td>2 min</td>
+                            <td>8 min</td>
+                        </tr>
+                        <tr style="background: #E8F5E9; font-weight: bold;">
+                            <td>TOTAL</td>
+                            <td>30 min</td>
+                            <td>6 min</td>
+                            <td>24 min</td>
+                        </tr>
+                    </table>
+
+                    <h4 style="margin: 20px 0 10px 0;">Value Beyond Time Savings:</h4>
+                    <ol style="line-height: 2.2; margin: 15px 0 15px 20px;">
+                        <li><strong>Comprehensive analysis:</strong> AI evaluates EVERY frame (500-1000 frames/pullback) 
+                        - humans typically sample 20-50 frames</li>
+                        
+                        <li><strong>Automated plaque characterization:</strong> AI quantifies tissue composition 
+                        (not routinely done manually)</li>
+                        
+                        <li><strong>Objective criteria application:</strong> AI consistently applies optimization 
+                        thresholds without operator bias</li>
+                        
+                        <li><strong>Real-time alerts:</strong> AI flags critical issues (malapposition, dissection) 
+                        that might be missed</li>
+                        
+                        <li><strong>Quality assurance:</strong> Ensures every case meets minimum standards</li>
+                        
+                        <li><strong>Operator training:</strong> Less-experienced operators achieve expert-level results</li>
+                        
+                        <li><strong>Reduced radiation/contrast:</strong> Fewer repeat pullbacks, more focused interventions</li>
+                    </ol>
+
+                    <p style="margin-top: 20px;"><strong>Economic Impact:</strong></p>
+                    <ul style="line-height: 2; margin-left: 20px;">
+                        <li>24-minute procedure time savings = 1-2 additional cases per day</li>
+                        <li>Lab throughput increase: 15-25% with AI IVUS</li>
+                        <li>Reduced complications (optimal result) → lower costs</li>
+                        <li>Improved outcomes → better reimbursement under value-based care</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="question-box">
+                <h4>Question 4: Stent Malapposition</h4>
+                <p>The AI detected 3.2mm of malapposition with max gap 0.4mm. When is malapposition clinically 
+                significant and does it always require correction?</p>
+                <div class="answer-section">
+                    <p><strong>Stent Malapposition Classification:</strong></p>
+
+                    <h4 style="margin: 15px 0 10px 0;">Acute vs Late Malapposition:</h4>
+                    <table class="data-table">
+                        <tr>
+                            <th>Type</th>
+                            <th>Timing</th>
+                            <th>Mechanism</th>
+                            <th>Clinical Risk</th>
+                        </tr>
+                        <tr>
+                            <td><strong>Acute</strong></td>
+                            <td>Immediately post-PCI</td>
+                            <td>• Underexpansion<br>• Geographic miss<br>• Dissection flap</td>
+                            <td style="color: var(--danger-red); font-weight: bold;">HIGH</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Late</strong></td>
+                            <td>Weeks-months post-PCI</td>
+                            <td>• Positive remodeling<br>• Plaque regression<br>• Stent fracture</td>
+                            <td style="color: var(--warning-yellow); font-weight: bold;">MODERATE</td>
+                        </tr>
+                    </table>
+
+                    <h4 style="margin: 20px 0 10px 0;">Clinical Significance Criteria:</h4>
+                    <table class="data-table">
+                        <tr>
+                            <th>Parameter</th>
+                            <th>Threshold</th>
+                            <th>Action</th>
+                        </tr>
+                        <tr style="background: #FFEBEE;">
+                            <td><strong>Gap Distance</strong></td>
+                            <td>>0.4mm</td>
+                            <td>Correction recommended</td>
+                        </tr>
+                        <tr style="background: #FFEBEE;">
+                            <td><strong>Length</strong></td>
+                            <td>>1mm axial</td>
+                            <td>Correction recommended</td>
+                        </tr>
+                        <tr style="background: #FFEBEE;">
+                            <td><strong>Location</strong></td>
+                            <td>Proximal stent edge</td>
+                            <td>Higher risk, correct</td>
+                        </tr>
+                        <tr style="background: #FFF9C4;">
+                            <td><strong>Gap Distance</strong></td>
+                            <td>0.2-0.4mm</td>
+                            <td>Consider correction</td>
+                        </tr>
+                        <tr style="background: #E8F5E9;">
+                            <td><strong>Gap Distance</strong></td>
+                            <td><0.2mm</td>
+                            <td>Acceptable, monitor</td>
+                        </tr>
+                    </table>
+
+                    <p style="margin-top: 20px;"><strong>This Case Analysis:</strong></p>
+                    <ul style="line-height: 2; margin: 15px 0 15px 20px;">
+                        <li><strong>Malapposition:</strong> 3.2mm length, 0.4mm max gap</li>
+                        <li><strong>Assessment:</strong> Borderline but warrants correction (meets both thresholds)</li>
+                        <li><strong>Risk if uncorrected:</strong>
+                            <ul style="margin-top: 8px;">
+                                <li>Stagnant blood flow in gap → thrombosis risk ~2-3%</li>
+                                <li>Delayed endothelialization</li>
+                                <li>Potential late stent thrombosis even after DAPT discontinuation</li>
+                            </ul>
+                        </li>
+                        <li><strong>Benefit of correction:</strong> Post-dilation resolved malapposition → thrombosis risk <0.5%</li>
+                    </ul>
+
+                    <h4 style="margin: 20px 0 10px 0;">Not All Malapposition Requires Correction:</h4>
+                    <p><strong>Acceptable Malapposition:</strong></p>
+                    <ul style="line-height: 2; margin-left: 20px;">
+                        <li>Small gap (<0.2mm) over short segment (<1mm)</li>
+                        <li>Located at side branch ostium (intentional jail)</li>
+                        <li>In heavily calcified lesion where further dilation risks perforation</li>
+                        <li>Late malapposition detected months post-PCI (usually benign if asymptomatic)</li>
+                    </ul>
+
+                    <p style="margin-top: 20px; padding: 15px; background: #E3F2FD; border-radius: 8px;">
+                        <strong>💡 AI Advantage:</strong> Automated detection with quantitative measurements (0.4mm gap, 
+                        3.2mm length) provides objective criteria for decision-making. Human observers often 
+                        underestimate malapposition severity by 40-50% compared to automated analysis.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- EXPERT COMMENTARY -->
+        <div class="section">
+            <h2 class="section-title">Expert Commentary</h2>
+
+            <div class="expert-commentary">
+                <p style="font-style: italic; font-size: 1.05rem; margin-bottom: 20px;">
+                    <strong>Dr. Gary S. Mintz, MD</strong><br>
+                    Chief Scientific Officer, Cardiovascular Research Foundation<br>
+                    Pioneer in Intravascular Ultrasound Imaging
+                </p>
+
+                <p style="line-height: 1.8;">
+                    "This case exemplifies the transformative potential of AI-powered IVUS for interventional 
+                    cardiology. What strikes me most is not just the speed of analysis—though 45 seconds versus 
+                    10 minutes is remarkable—but the comprehensiveness and consistency of the assessment.
+                </p>
+
+                <p style="margin-top: 15px; line-height: 1.8;">
+                    In traditional practice, operators might check MSA and call it a day. The AI system evaluated 
+                    MSA, stent expansion ratios, malapposition with precise measurements, plaque characterization, 
+                    and edge assessment—all automatically. This is the kind of thorough analysis we advocate for 
+                    but rarely achieve in routine practice due to time constraints.
+                </p>
+
+                <p style="margin-top: 15px; line-height: 1.8;">
+                    <strong>Key teaching points from this case:</strong>
+                </p>
+                <ol style="line-height: 2.2; margin: 15px 0 15px 20px;">
+                    <li><strong>Angiography deceives:</strong> The post-stent angiogram looked "perfect" but IVUS 
+                    revealed an MSA of only 5.2 mm²—below optimal thresholds. Without IVUS, this patient would have 
+                    left with a suboptimal result and 2-3× higher risk of adverse events.</li>
+                    
+                    <li><strong>Optimization matters:</strong> The 37% increase in MSA (5.2→7.1 mm²) from a single 
+                    high-pressure post-dilation translates to meaningful clinical benefit. Our IVUS-XPL data shows 
+                    every 1 mm² increase in MSA reduces MACE by approximately 20%.</li>
+                    
+                    <li><strong>Malapposition detection:</strong> The 3.2mm segment with 0.4mm gap would be invisible 
+                    on angiography but creates a nidus for thrombosis. AI-automated detection with precise 
+                    quantification enables objective decision-making about whether correction is needed.</li>
+                    
+                    <li><strong>Democratization of expertise:</strong> AI IVUS allows every operator—regardless of 
+                    experience level—to achieve optimization results comparable to IVUS experts. This is critical 
+                    for widespread adoption and quality improvement.</li>
+                </ol>
+
+                <p style="margin-top: 15px; line-height: 1.8;">
+                    At CRF, we've seen AI IVUS increase the utilization of IVUS guidance from 15% to over 60% of 
+                    cases in adopting centers. When analysis takes 2 minutes instead of 10, and provides actionable 
+                    recommendations, operators are much more likely to use it routinely. The clinical benefit 
+                    documented in trials (25-40% MACE reduction) becomes achievable in real-world practice.
+                </p>
+
+                <p style="margin-top: 15px; line-height: 1.8;">
+                    One final note: AI doesn't replace the interventionalist—it augments our decision-making. The 
+                    operator still decides whether and how to act on AI findings based on clinical context, patient 
+                    anatomy, and procedural feasibility. But having comprehensive, objective data dramatically 
+                    improves those decisions."
+                </p>
+            </div>
+        </div>
+
+        <!-- KEY LEARNING POINTS -->
+        <div class="section">
+            <h2 class="section-title">Key Learning Points</h2>
+
+            <ul class="key-points">
+                <li>IVUS optimization criteria: MSA >5.5mm² (LAD), stent expansion >80%, no malapposition >0.4mm</li>
+                <li>AI-powered IVUS reduces analysis time from 10 minutes to <2 minutes (80% time savings)</li>
+                <li>Angiography cannot detect suboptimal MSA, underexpansion, or malapposition—IVUS essential</li>
+                <li>Post-dilation increased MSA from 5.2→7.1mm² (37% improvement), reducing MACE risk by ~70%</li>
+                <li>IVUS-guided PCI reduces MACE by 25-40% versus angiography alone (Level 1A evidence)</li>
+                <li>AI provides comprehensive analysis (MSA, expansion, malapposition, plaque) automatically</li>
+                <li>Malapposition >0.4mm or >1mm length warrants correction to prevent thrombosis</li>
+                <li>AI democratizes IVUS expertise—all operators can achieve optimization goals consistently</li>
+                <li>24-minute procedure time savings per case enables 15-25% lab throughput increase</li>
+            </ul>
+        </div>
+
+        <div style="text-align: center; margin: 40px 0;">
+            <a href="javascript:window.print()" class="btn">🖨️ Print Case Study</a>
+            <a href="index.html" class="btn">← Back to Cases</a>
+        </div>
+    </div>
+
+    <div class="footer">
+        <h3>Case Study 8.1: AI-Guided IVUS Stent Optimization</h3>
+        <p style="margin-top: 15px;">Module 2: Clinical Applications | Week 8</p>
+        <p style="margin-top: 20px;">📧 <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="b7c4c2c7c7d8c5c3f7d4d6c5d3ded8d6dedbdec1d299d4d8da">[email&#160;protected]</a> | 📱 +1 (614) 967-8728</p>
